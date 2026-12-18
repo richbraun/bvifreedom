@@ -10,7 +10,9 @@ const AI_BOTS = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
-  const disallow = ["/admin", "/api/"];
+  // WordPress leftovers from the old TechArk site: bots still probe them and Google
+  // kept re-crawling /wp-json/ (403). Nothing lives there; stop the crawling.
+  const disallow = ["/admin", "/api/", "/wp-json/", "/wp-admin/", "/wp-content/", "/wp-includes/", "/xmlrpc.php", "/wp-login.php", "/feed/"];
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow },
